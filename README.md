@@ -113,6 +113,18 @@ stages:
           personalAccessToken: $(System.AccessToken)
 ```
 
+### App Role Assignments
+
+`pipelines/azure/scripts/sync-app-role-assignments.ps1` syncs app role assignments on service principals:
+it creates missing assignments and removes assignments that are not desired. Entra modules in
+`ume-iac-modules` output `appRoleAssignments`; call the script from `iac/entrypoint.ps1` after the
+deployment. `template-deploy-infrastructure.yml` checks out this repository next to `self`.
+
+```powershell
+& "$env:PIPELINE_WORKSPACE/templates/pipelines/azure/scripts/sync-app-role-assignments.ps1" `
+  -assignments $deployment.properties.outputs.appRoleAssignments.value
+```
+
 ## Common Variables
 
 The templates use standard variables defined in `template-default-pipeline-variables.yml`:
