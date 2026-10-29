@@ -105,12 +105,12 @@ foreach ($servicePrincipalAssignments in ($assignments | Group-Object -Property 
       }
       $target = "principal [$($assignment.principalId)], app role [$($assignment.appRoleId)]"
       if ($PSCmdlet.ShouldProcess($target, 'Create app role assignment')) {
-        Write-Host "Creating app role assignment for $target..."
-        Invoke-Graph 'post' "$graphBaseUri/servicePrincipals/$servicePrincipalObjectId/appRoleAssignedTo" @{
+        $created = Invoke-Graph 'post' "$graphBaseUri/servicePrincipals/$servicePrincipalObjectId/appRoleAssignedTo" @{
           principalId = $assignment.principalId
           resourceId  = $servicePrincipalObjectId
           appRoleId   = $assignment.appRoleId
-        } | Out-Null
+        }
+        Write-Host "Created app role assignment for principal [$($created.principalId)] ($($created.principalDisplayName)), app role [$($created.appRoleId)]"
       }
     }
 
