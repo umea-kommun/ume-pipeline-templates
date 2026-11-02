@@ -113,6 +113,23 @@ stages:
           personalAccessToken: $(System.AccessToken)
 ```
 
+### Entra Deployment
+
+`pipelines/azure/scripts/deploy-entra.ps1` deploys a subscription scoped template with Microsoft Graph
+resources, such as the Entra modules in `ume-iac-modules`, and returns its outputs. Deployments that fail
+while running are retried for about 5 minutes, since Graph replication delays fail operations on newly
+created objects; template and validation errors fail immediately. Keep Graph resources in their own
+template (e.g. `iac/entra.bicep`) and call the script from `iac/entrypoint.ps1` after `main.bicep`.
+
+```powershell
+$entraOutputs = & "$env:PIPELINE_WORKSPACE/templates/pipelines/azure/scripts/deploy-entra.ps1" `
+  -deploymentName "${resourceGroupName}_entra_$deploymentTimestamp" `
+  -location $location `
+  -templateFile "./iac/entra.bicep" `
+  -parametersFilePath (Resolve-Path "./iac/entra.parameters.$environment.json").Path `
+  -parameters @("environment=$environment", "companyPrefix=$companyPrefix", "purpose=$purpose")
+```
+
 ### App Role Assignments
 
 `pipelines/azure/scripts/sync-app-role-assignments.ps1` syncs app role assignments on service principals:
