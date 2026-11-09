@@ -11,6 +11,10 @@ parameters:
   - name: imageName
     type: string
 
+  - name: shouldFreeDiskSpace
+    type: boolean
+    default: false
+
 jobs:
   - deployment: DeployDockerJob
     displayName: Deploy to ${{ parameters.environment }}
@@ -19,6 +23,14 @@ jobs:
       runOnce:
         deploy:
           steps:
+            - template: helpers/template-free-disk-space.yml
+              parameters:
+                condition: |
+                  and(
+                    succeeded(),
+                    eq(${{ parameters.shouldFreeDiskSpace }}, true)
+                  )
+
             - task: AzureCLI@2
               displayName: Login to Container Registry
               inputs:

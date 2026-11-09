@@ -26,6 +26,10 @@ parameters:
     type: boolean
     default: true
 
+  - name: shouldFreeDiskSpace
+    type: boolean
+    default: false
+
 jobs:
   - job: BuildDockerJob
     displayName: Build Docker
@@ -33,6 +37,14 @@ jobs:
       DOCKER_BUILDKIT: 1
       imagePath: ${{ parameters.containerRegistryName }}.azurecr.io/${{ parameters.imageName }}
     steps:
+      - template: helpers/template-free-disk-space.yml
+        parameters:
+          condition: |
+            and(
+              succeeded(),
+              eq(${{ parameters.shouldFreeDiskSpace }}, true)
+            )
+
       - task: Docker@2
         displayName: Build Docker Image
         inputs:
