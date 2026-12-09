@@ -50,7 +50,7 @@ jobs:
                 scriptType: pscore
                 scriptLocation: scriptPath
                 scriptPath: $(Pipeline.Workspace)/templates/pipelines/azure/scripts/deploy-runbook.ps1
-                arguments: >
+                arguments: >-
                   -automationAccountName ${{ parameters.automationAccountName }}
                   -resourceGroupName ${{ parameters.resourceGroupName }}
                   -runbookPath $(Pipeline.Workspace)/self/${{ parameters.runbookParentFolderPath }}/${{ parameters.runbookName }}.ps1
@@ -70,10 +70,10 @@ jobs:
           azureSubscription: ${{ parameters.azureSubscription }}
           ScriptType: FilePath
           ScriptPath: $(Pipeline.Workspace)/templates/pipelines/azure/scripts/update-runbook-schedule-link.ps1
-          ScriptArguments: |
-            -automationAccountName ${{ parameters.automationAccountName }} `
-            -resourceGroupName ${{ parameters.resourceGroupName }} `
-            -runbookResourceName ${{ parameters.runbookName }}-${{ parameters.environment }} `
-            -scheduleName "${{ parameters.scheduleName }}" `
+          ScriptArguments: >-
+            -automationAccountName ${{ parameters.automationAccountName }}
+            -resourceGroupName ${{ parameters.resourceGroupName }}
+            -runbookResourceName ${{ parameters.runbookName }}-${{ parameters.environment }}
+            -scheduleName "${{ parameters.scheduleName }}"
             -shouldLinkSchedule ${{ parameters.shouldLinkSchedule }}
           azurePowerShellVersion: 'LatestVersion'

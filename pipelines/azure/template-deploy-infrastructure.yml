@@ -61,7 +61,7 @@ jobs:
                 scriptLocation: scriptPath
                 scriptPath: "$(Pipeline.Workspace)/self/${{ parameters.entrypointScriptPath }}"
                 workingDirectory: "$(Pipeline.Workspace)/self"
-                arguments: >
+                arguments: >-
                   -environment ${{ parameters.environment }}
                   -personalAccessToken ${{ parameters.personalAccessToken }}
               ${{ if eq(parameters.shouldProvideSqlScript, true) }}:

@@ -35,7 +35,7 @@ jobs:
                 scriptType: pscore
                 scriptLocation: scriptPath
                 scriptPath: $(Pipeline.Workspace)/templates/pipelines/azure/scripts/update-keyvault.ps1
-                arguments: >
+                arguments: >-
                   -environment ${{ parameters.environment }}
                   -variableGroupName ${{ parameters.variableGroupName }}
                   -keyVaultName ${{ parameters.keyVaultName }}

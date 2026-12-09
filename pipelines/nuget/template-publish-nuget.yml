@@ -36,7 +36,7 @@ jobs:
               inputs:
                 command: custom
                 custom: nuget
-                arguments: >
+                arguments: >-
                   push "$(Pipeline.Workspace)/${{ parameters.projectFolderName }}/*.nupkg"
                   --source https://umeakommun.pkgs.visualstudio.com/_packaging/${{ parameters.azureArtifactsFeedName }}/nuget/v3/index.json
                   --api-key AzureArtifacts
@@ -52,7 +52,7 @@ jobs:
               inputs:
                 command: custom
                 custom: nuget
-                arguments: >
+                arguments: >-
                   push "$(Pipeline.Workspace)/${{ parameters.projectFolderName }}/*.nupkg"
                   --api-key ${{ parameters.nugetApiKey }}
                   --source https://api.nuget.org/v3/index.json
