@@ -34,9 +34,13 @@ jobs:
             - task: DotNetCoreCLI@2
               displayName: Push to Azure Artifacts
               inputs:
-                command: push
-                packagesToPush: '$(Pipeline.Workspace)/${{ parameters.projectFolderName }}/*.nupkg'
-                feedPublish: ${{ parameters.azureArtifactsFeedName }}
+                command: custom
+                custom: nuget
+                arguments: >
+                  push "$(Pipeline.Workspace)/${{ parameters.projectFolderName }}/*.nupkg"
+                  --source https://umeakommun.pkgs.visualstudio.com/_packaging/${{ parameters.azureArtifactsFeedName }}/nuget/v3/index.json
+                  --api-key AzureArtifacts
+                  --skip-duplicate
 
             - task: DotNetCoreCLI@2
               displayName: Push to NuGet.org
@@ -52,3 +56,4 @@ jobs:
                   push "$(Pipeline.Workspace)/${{ parameters.projectFolderName }}/*.nupkg"
                   --api-key ${{ parameters.nugetApiKey }}
                   --source https://api.nuget.org/v3/index.json
+                  --skip-duplicate
